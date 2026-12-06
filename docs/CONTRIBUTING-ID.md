@@ -8,6 +8,22 @@ Untuk melakukan kontribusi pada RustDesk atau dependensinya, sebaiknya dilakukan
 
 Apabila kamu ingin mengatasi sebuah masalah yang sudah ada di daftar issue, harap klaim terlebih dahulu dengan memberikan komentar pada GitHub issue yang ingin kamu kerjakan. Hal ini dilakukan untuk mencegah terjadinya duplikasi dari kontributor pada daftar issue yang sama.
 
+## Sebelum memulai perubahan
+
+- Untuk fitur baru atau peningkatan, dapatkan persetujuan pengelola melalui
+  diskusi sebelum mulai mengimplementasikannya. Lihat
+  [kebijakan persetujuan fitur](https://github.com/rustdesk/rustdesk/discussions/17223).
+- Untuk perubahan perilaku saat aplikasi berjalan, rencanakan pengujian end-to-end
+  pada perangkat nyata di setiap platform yang terdampak. Untuk perbaikan bug,
+  reproduksi masalah pada master dan pastikan perbaikannya pada perangkat tersebut.
+  Build, pengujian unit, dan CI tidak menggantikan pengujian ini. Lihat
+  [kebijakan pengujian pada perangkat nyata](https://github.com/rustdesk/rustdesk/discussions/17225).
+- Baca [templat pull request](../.github/pull_request_template.md) sebelum
+  menyiapkan PR. Templat ini menjelaskan bukti pengujian yang diperlukan, tangkapan
+  layar atau video untuk perubahan UI, tinjauan silang oleh AI, dan informasi
+  tentang cakupan regresi. PR yang hanya berisi terjemahan, dokumentasi, atau CI
+  boleh melewati bagian pengujian, tinjauan silang oleh AI, dan regresi.
+
 ## Pemeriksaan Pull Request
 
 - Branch yang menjadi acuan adalah branch master dari repositori utama dan, jika diperlukan, lakukan rebase ke branch  master yang terbaru sebelum kamu mengirim pull request. Apabila terdapat masalah kita melakukan proses merge ke branch master kemungkinan kamu akan diminta untuk melakukan rebase pada perubahan yang sudah dibuat.
