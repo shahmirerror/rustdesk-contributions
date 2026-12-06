@@ -15,6 +15,22 @@ Wenn Sie an einem Problem arbeiten möchten, melden Sie es bitte zuerst an, inde
 Sie auf GitHub erklären, dass Sie daran arbeiten möchten. Damit soll verhindert
 werden, dass Beiträge zum gleichen Thema doppelt bearbeitet werden.
 
+## Vor Beginn einer Änderung
+
+- Holen Sie für eine neue Funktion oder Erweiterung zuerst die Zustimmung der
+  Maintainer in einer Diskussion ein, bevor Sie mit der Implementierung beginnen.
+  Siehe die [Richtlinie zur Freigabe neuer Funktionen](https://github.com/rustdesk/rustdesk/discussions/17223).
+- Planen Sie End-to-End-Tests auf echten Geräten für jede betroffene Plattform
+  ein, wenn Sie das Laufzeitverhalten ändern. Reproduzieren Sie bei Fehlerkorrekturen
+  den Fehler auf master und bestätigen Sie die Korrektur auf diesen Geräten.
+  Erfolgreiche Builds, Unit-Tests und CI ersetzen diese Tests nicht. Siehe die
+  [Richtlinie zu Tests auf echten Geräten](https://github.com/rustdesk/rustdesk/discussions/17225).
+- Lesen Sie vor dem Vorbereiten Ihres PRs die [Pull-Request-Vorlage](../.github/pull_request_template.md).
+  Sie beschreibt die erforderlichen Testnachweise, Screenshots oder Videos bei
+  UI-Änderungen, die Gegenprüfung durch KI und die Angaben zum Umfang möglicher
+  Regressionen. PRs, die ausschließlich Übersetzungen, Dokumentation oder CI
+  betreffen, dürfen die Abschnitte zu Tests, KI-Gegenprüfung und Regressionen auslassen.
+
 ## Checkliste für Pull Requests
 
 - Verzweigen Sie sich vom Master-Branch und, falls nötig, wechseln Sie zum
