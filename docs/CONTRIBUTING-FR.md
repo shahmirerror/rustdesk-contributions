@@ -18,6 +18,23 @@ commentant sur l'issue GitHub indiquant que vous souhaitez la traiter. Cela
 permet d'éviter les efforts en double de la part des contributeurs sur la même
 issue.
 
+## Avant de commencer une modification
+
+- Pour une nouvelle fonctionnalité ou une amélioration, obtenez l'accord des
+  responsables dans une discussion avant de commencer l'implémentation. Consultez
+  la [politique d'approbation des fonctionnalités](https://github.com/rustdesk/rustdesk/discussions/17223).
+- Prévoyez des tests de bout en bout sur de vrais appareils pour chaque plateforme
+  concernée par une modification du comportement à l'exécution. Pour une correction
+  de bug, reproduisez le problème sur master et confirmez la correction sur ces
+  appareils. La compilation, les tests unitaires et la CI ne remplacent pas ces
+  tests. Consultez la [politique de tests sur de vrais appareils](https://github.com/rustdesk/rustdesk/discussions/17225).
+- Lisez le [modèle de pull request](../.github/pull_request_template.md) avant de
+  préparer votre PR. Il précise les preuves de test requises, les captures d'écran
+  ou vidéos pour les modifications de l'interface, la revue croisée par IA et les
+  informations sur le périmètre des régressions possibles. Les PR limitées aux
+  traductions, à la documentation ou à la CI peuvent omettre les sections sur les
+  tests, la revue croisée par IA et les régressions.
+
 ## Liste de vérification pour les pull requests
 
 - Partez de la branche master et, si nécessaire, effectuez un rebase sur la
