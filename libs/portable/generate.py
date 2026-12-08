@@ -22,6 +22,26 @@ def normalize(path: str) -> str:
     return path.lower()
 
 
+def resolve_executable(folder: str, executable: str) -> str:
+    folder_path = os.path.abspath(folder)
+    candidate = os.path.abspath(executable)
+
+    def in_source(path):
+        try:
+            return os.path.commonpath([folder_path, path]) == folder_path
+        except ValueError:
+            return False
+
+    # Accept both source-relative names and paths already prefixed by --folder.
+    if not os.path.isabs(executable) and not in_source(candidate):
+        candidate = os.path.abspath(os.path.join(folder_path, executable))
+    if not in_source(candidate):
+        raise ValueError("The executable must be located in the source folder")
+    if not os.path.isfile(candidate):
+        raise ValueError(f"Executable file was not found: {candidate}")
+    return os.path.join('.', os.path.relpath(candidate, folder_path))
+
+
 def generate_md5_table(folder: str, level, exclude: str = None) -> dict:
     res: dict = dict()
     skip = normalize(exclude) if exclude else None
@@ -123,26 +143,10 @@ if __name__ == '__main__':
     folder = options.folder or './rustdesk'
     output_folder = os.path.abspath(options.output_folder or './')
 
-    if not options.executable:
-        options.executable = 'rustdesk.exe'
-    if not options.executable.startswith(folder):
-        options.executable = folder + '/' + options.executable
-    # Note: the simple check `options.executable.startswith(folder)` is incorrect.
-    # `python generate.py -f rustdesk -e rustdesk.exe` or `python generate.py -f rustdesk`
-    # will result the print "Executable path: ..exe".
-    # So we need to check if the executable is in the folder, and if so, concat again.
-    if os.path.exists(os.path.join(folder, options.executable)):
-        options.executable = os.path.join(folder, options.executable)
-    folder_path = os.path.abspath(folder)
-    exe: str = os.path.abspath(options.executable)
     try:
-        in_source_folder = os.path.commonpath([folder_path, exe]) == folder_path
-    except ValueError:
-        in_source_folder = False
-    if not in_source_folder:
-        print("The executable must locate in source folder")
-        exit(-1)
-    exe = '.' + exe[len(folder_path):]
+        exe = resolve_executable(folder, options.executable or 'rustdesk.exe')
+    except ValueError as error:
+        parser.error(str(error))
     print("Executable path: " + exe)
     print("Compression level: " + str(options.level))
     md5_table = generate_md5_table(
