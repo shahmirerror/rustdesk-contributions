@@ -168,7 +168,7 @@ def insert_components_between_tags(lines, index_start, app_name, dist_dir, templ
             subdir = str(file_path.parent.relative_to(path))
             dir_attr = ""
             if subdir != ".":
-                dir_attr = f'Subdirectory="{subdir}"'
+                dir_attr = f'Subdirectory={quoteattr(subdir)}'
 
             relative = file_path.relative_to(path).as_posix()
             disk_attr = ""
@@ -186,7 +186,7 @@ def insert_components_between_tags(lines, index_start, app_name, dist_dir, templ
             # "Error WIX0130	The primary key 'xxxx' is duplicated in table 'Directory'"
             to_insert_lines = f"""
 {indent}<Component Guid="{uuid.uuid4()}" {dir_attr}{condition_attr}>
-{indent}{g_indent_unit}<File Source="{file_path.as_posix()}" KeyPath="yes" Checksum="yes"{disk_attr} />
+{indent}{g_indent_unit}<File Source={quoteattr(file_path.as_posix())} KeyPath="yes" Checksum="yes"{disk_attr} />
 {indent}</Component>
 """
             lines.insert(index_start + 1, to_insert_lines[1:])
@@ -464,12 +464,15 @@ def init_global_vars(dist_dir, app_name, args):
     dist_app = dist_dir.joinpath(app_name + ".exe")
 
     def read_process_output(args):
-        process = subprocess.Popen(
-            f"{dist_app} {args}",
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            shell=True,
-        )
+        try:
+            process = subprocess.Popen(
+                [str(dist_app), args],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+            )
+        except OSError as error:
+            print(f"Error: cannot read metadata from {dist_app}: {error}")
+            return ""
         output, _ = process.communicate()
         return output.decode("utf-8").strip()
 
